@@ -1,0 +1,29 @@
+{
+  "pr_size_bucket": {
+    "description": "Buckets a PR's complexity from its diff size. Used by the Sprint Confidence Gap Analyzer and reused by the Resource Capacity & Bottleneck Analyzer for consistency across the portfolio.",
+    "based_on": "lines_added + lines_deleted (total lines changed)",
+    "thresholds": {
+      "small_max_lines": 149,
+      "medium_max_lines": 500,
+      "large_min_lines": 501
+    },
+    "files_changed_override": {
+      "description": "If files_changed exceeds this count, bump the bucket up one tier (Small->Medium, Medium->Large), since a change spread across many files is harder to review than the line count alone suggests.",
+      "file_count_threshold": 10
+    }
+  },
+  "capacity_defaults": {
+    "description": "Default calibration constants for the Resource Capacity & Bottleneck Analyzer. All are configurable overrides, not hardcoded rules -- these are just the starting defaults.",
+    "points_to_hours_ratio": {
+      "description": "Hours of focus time estimated per story point. Configurable per team.",
+      "default_hours_per_point": 6
+    },
+    "review_size_to_hours": {
+      "description": "Estimated review hours per PR size bucket.",
+      "Small": 1,
+      "Medium": 3,
+      "Large": 6
+    },
+    "sprint_working_hours_per_day": 6
+  }
+}
